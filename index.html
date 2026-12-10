@@ -1,0 +1,393 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Birthday Surprise ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@400;500;600&display=swap');
+
+:root {
+  --pink: #ec8bb2;
+  --dark: #a13d69;
+  --light: #fff0f6;
+  --cream: #fffaf7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ffe5ef, #fff7fb, #ffd7e8);
+  color: var(--dark);
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.container {
+  width: 100%;
+  max-width: 650px;
+  margin: auto;
+  padding: 20px;
+}
+
+.card {
+  background: rgba(255,255,255,.82);
+  border: 1px solid #f7b8d0;
+  border-radius: 25px;
+  padding: 28px 20px;
+  margin: 20px 0;
+  box-shadow: 0 10px 35px #d98aaa26;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+}
+
+h1 {
+  font-size: clamp(30px, 8vw, 48px);
+}
+
+h2 {
+  font-size: 28px;
+}
+
+p {
+  line-height: 1.9;
+}
+
+button {
+  background: var(--pink);
+  color: white;
+  border: none;
+  padding: 13px 22px;
+  border-radius: 30px;
+  font-size: 14px;
+  transition: .3s;
+  margin: 7px;
+}
+
+button:hover {
+  background: var(--dark);
+  transform: translateY(-2px);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.ribbon {
+  font-size: 45px;
+}
+
+.envelope {
+  font-size: 100px;
+  cursor: pointer;
+  animation: float 2s ease-in-out infinite;
+}
+
+#letter {
+  background: #fff5f8;
+  border: 1px dashed #e99bb8;
+  border-radius: 18px;
+  padding: 22px;
+  line-height: 2;
+  text-align: left;
+  white-space: pre-line;
+  margin-top: 20px;
+}
+
+.cake {
+  font-size: 100px;
+  cursor: pointer;
+  display: inline-block;
+  animation: float 2s infinite;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  border: 6px solid white;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px #b65a7b22;
+}
+
+.gallery img:last-child:nth-child(odd) {
+  grid-column: span 2;
+  height: 250px;
+}
+
+audio {
+  width: 100%;
+  margin: 15px 0;
+}
+
+footer {
+  padding: 20px;
+  font-size: 12px;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  pointer-events: none;
+  z-index: 10;
+  animation: rise linear forwards;
+}
+
+#surprise {
+  background: #fff0f6;
+  padding: 20px;
+  border-radius: 20px;
+  margin-top: 20px;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes rise {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@media(max-width: 400px) {
+  .gallery img {
+    height: 150px;
+  }
+
+  .card {
+    padding: 22px 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- OPENING -->
+<section class="card" id="opening">
+  <div class="ribbon">🎀 ♡ 🎀</div>
+
+  <p>A little surprise for someone special...</p>
+
+  <h1>Happy Birthday!</h1>
+
+  <p>Something lovely is waiting for you.</p>
+
+  <div class="envelope" onclick="openGift()">💌</div>
+
+  <button onclick="openGift()">Open Your Letter ♡</button>
+</section>
+
+
+<!-- MAIN WEBSITE -->
+<main id="main" class="hidden">
+
+<section class="card">
+  <div class="ribbon">🕯️🎂🕯️</div>
+
+  <h1>It's Your Special Day!</h1>
+
+  <p>
+    Today is all about you.<br>
+    A little page filled with love,
+    wishes, and happy memories.
+  </p>
+
+  <div class="cake" onclick="makeWish()">🎂</div>
+
+  <p id="wish">Tap the cake to make a wish ♡</p>
+</section>
+
+
+<!-- LETTER -->
+<section class="card">
+  <h2>♡ A Letter For You ♡</h2>
+
+  <p>A little message from the heart.</p>
+
+  <button onclick="toggleLetter()">Open Your Letter 💌</button>
+
+  <div id="letter" class="hidden">
+    Happy birthday to you! ♡
+
+    Happy birthday inong, di umur yang baru ini, 
+    semoga kamu selalu diberikan kesehatan,
+    kebahagiaan, dan ketenangan.
+
+    Semoga hal-hal baik selalu menemukan
+    jalan untuk datang ke hidup kamu.
+
+    Semoga semua impian yang sedang
+    kamu perjuangkan bisa tercapai,
+    satu per satu, tanpa harus terburu-buru.
+
+    Terima kasih sudah menjadi seseorang
+    yang begitu berharga.
+
+    Jangan lupa untuk selalu menyayangi
+    diri sendiri, ya.
+
+    You deserve all the beautiful things
+    this world has to offer.
+
+    Happy birthday, once again! ♥️
+  </div>
+</section>
+
+
+<!-- PHOTO GALLERY -->
+<section class="card">
+  <h2>Our Little Memories 📸</h2>
+
+  <p>
+    Some moments may pass,
+    but beautiful memories stay.
+  </p>
+
+  <div class="gallery">
+    <img src="foto1.jpg" alt="Memory 1">
+    <img src="foto2.jpg" alt="Memory 2">
+    <img src="foto3.jpg" alt="Memory 3">
+  </div>
+</section>
+
+
+<!-- MUSIC -->
+<section class="card">
+  <h2>🎶 A Song For You</h2>
+
+  <p>A little music for your special day.</p>
+
+  <audio controls>
+    <source src="music.mp3" type="audio/mpeg">
+    Browser kamu tidak mendukung audio.
+  </audio>
+</section>
+
+
+<!-- SURPRISE -->
+<section class="card">
+  <h2>One Last Surprise ♡</h2>
+
+  <p>There's something else waiting for you...</p>
+
+  <button onclick="showSurprise()">Click Me 🎁</button>
+
+  <div id="surprise" class="hidden">
+    <div style="font-size:50px">💖✨💖</div>
+
+    <h2>You Are Special!</h2>
+
+    <p>
+      Never forget how precious you are.
+      Keep smiling, keep dreaming,
+      and keep being yourself.
+
+      May this new chapter bring you
+      countless reasons to be happy.
+    </p>
+
+    <h2>Happy Birthday! 🎂</h2>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Made with ♡ and a little bit of magic 🎀
+</footer>
+
+</div>
+
+<script>
+function openGift() {
+  document.getElementById("opening").classList.add("hidden");
+  document.getElementById("main").classList.remove("hidden");
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+  confetti();
+}
+
+function makeWish() {
+  document.getElementById("wish").innerText =
+    "✨ May all your wishes come true! ♡";
+
+  confetti();
+}
+
+function toggleLetter() {
+  document.getElementById("letter").classList.toggle("hidden");
+}
+
+function showSurprise() {
+  document.getElementById("surprise").classList.remove("hidden");
+  confetti();
+}
+
+function confetti() {
+  const emojis = ["💗", "🎀", "✨", "💕", "🌸"];
+
+  for (let i = 0; i < 25; i++) {
+    let heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.innerText =
+      emojis[Math.floor(Math.random() * emojis.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (18 + Math.random() * 20) + "px";
+    heart.style.animationDuration = (3 + Math.random() * 4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 7000);
+  }
+}
+
+setInterval(() => {
+  let heart = document.createElement("div");
+
+  heart.className = "heart";
+  heart.innerText = "♡";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.color = "#e96d9b";
+  heart.style.animationDuration = "6s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}, 900);
+</script>
+
+</body>
+</html>
